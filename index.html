@@ -230,7 +230,7 @@ function bars(lbl,b,a,n1,n2){return `<div class="row"><div class="lbl">${lbl}</d
 function dist(title,sub,opts,counts,N){const m=Math.max(...counts);return `<div class="card chart"><h3>${title}</h3><p class="sub">${sub}</p>`+
   opts.map((o,j)=>`<div class="row"><div class="lbl">${esc(o)}</div><div class="bl"><div class="track"><div class="fill${counts[j]===m&&m?' top':''}" style="width:${N?counts[j]/N*100:0}%"></div></div><div class="val">${counts[j]} <small>(${N?Math.round(counts[j]/N*100):0}%)</small></div></div></div>`).join('')+'</div>'}
 function renderResults(){
-  $('pvnote').hidden=!isDemo();const SM=isDemo()?' <span class="tag">Sample</span>':'';
+  $('pvnote').hidden=!isDemo();const SM='';
   cur=stats(rows());const N=cur.length;
   $('count').innerHTML=isDemo()?`${N} sample responses${SM} · not real data`:`${N} responses · last response ${esc(fmt(cur[N-1].ts))}`;
   const vb=cur.filter(r=>r.bv),va=cur.filter(r=>r.av),pair=cur.filter(r=>r.bv&&r.av);

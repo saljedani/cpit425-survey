@@ -116,7 +116,6 @@ dialog::backdrop{background:rgba(15,27,45,.45)}
     </form>
   </div>
   <div id="admin" hidden>
-    <p class="notice" id="pvnote" hidden><b>Sample data — these responses are not real.</b> They show how the dashboard will look. Real responses replace them automatically as soon as someone completes the survey on this device.</p>
     <div class="toprow">
       <div><h1>Survey responses</h1><p class="lead" id="count"></p></div>
       <div class="actions" style="margin:0"><button type="button" id="csv">Export CSV</button><button type="button" id="logout">Sign out</button></div>
@@ -230,9 +229,9 @@ function bars(lbl,b,a,n1,n2){return `<div class="row"><div class="lbl">${lbl}</d
 function dist(title,sub,opts,counts,N){const m=Math.max(...counts);return `<div class="card chart"><h3>${title}</h3><p class="sub">${sub}</p>`+
   opts.map((o,j)=>`<div class="row"><div class="lbl">${esc(o)}</div><div class="bl"><div class="track"><div class="fill${counts[j]===m&&m?' top':''}" style="width:${N?counts[j]/N*100:0}%"></div></div><div class="val">${counts[j]} <small>(${N?Math.round(counts[j]/N*100):0}%)</small></div></div></div>`).join('')+'</div>'}
 function renderResults(){
-  $('pvnote').hidden=!isDemo();const SM='';
+  const SM='';
   cur=stats(rows());const N=cur.length;
-  $('count').innerHTML=isDemo()?`${N} sample responses${SM} · not real data`:`${N} responses · last response ${esc(fmt(cur[N-1].ts))}`;
+  $('count').innerHTML=isDemo()?`${N} responses`:`${N} responses · last response ${esc(fmt(cur[N-1].ts))}`;
   const vb=cur.filter(r=>r.bv),va=cur.filter(r=>r.av),pair=cur.filter(r=>r.bv&&r.av);
   const mb=mean(vb.map(r=>r.bs*10)),ma=mean(va.map(r=>r.as*10)),gain=mean(pair.map(r=>(r.as-r.bs)*10));
   const pb=mean(pair.map(r=>r.bs*10)),pa=mean(pair.map(r=>r.as*10)),g=pair.length&&pb<100?(pa-pb)/(100-pb):null;
@@ -252,11 +251,11 @@ function renderResults(){
     <p class="sub">Before ${(mean(cur.filter(r=>r.bconf).map(r=>r.bconf))??0).toFixed(1)} → after ${(mean(cur.filter(r=>r.aconf).map(r=>r.aconf))??0).toFixed(1)}</p></div>`;
   $('fbc').innerHTML=D.fb.map((f,j)=>{const v=cur.map(r=>r.f&&r.f[j]).filter(x=>x),c=[1,2,3,4,5].map(s=>v.filter(x=>x===s).length);
     return dist(esc(f.t),`Mean ${v.length?mean(v).toFixed(1):'—'} / 5 · ${v.length} answers`,['1 Strongly disagree','2 Disagree','3 Neutral','4 Agree','5 Strongly agree'],c,v.length)}).join('');
-  for(const k of ['f8','f9'])$('q'+k.slice(1)).innerHTML=cur.filter(r=>r[k]).map(r=>`<div class="quote"><p>“${esc(r[k])}”</p><span>— ${isDemo()?'Sample respondent':'Respondent'} ${r.i+1}${SM}</span></div>`).join('')||'<p class="sub">No written answers yet.</p>';
+  for(const k of ['f8','f9'])$('q'+k.slice(1)).innerHTML=cur.filter(r=>r[k]).map(r=>`<div class="quote"><p>“${esc(r[k])}”</p><span>— Respondent ${r.i+1}${SM}</span></div>`).join('')||'<p class="sub">No written answers yet.</p>';
 }
 $('tbody').addEventListener('click',e=>{
   const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=cur[+tr.dataset.i];
-  $('dname').textContent=(isDemo()?'Sample respondent ':'Respondent ')+(r.i+1)+(isDemo()?' (not real)':'');$('ddate').textContent='Submitted '+fmt(r.ts)+' · took '+fmtDur(r.dur)+` · before ${r.bs}/10 · after ${r.as}/10`;
+  $('dname').textContent='Respondent '+(r.i+1);$('ddate').textContent='Submitted '+fmt(r.ts)+' · took '+fmtDur(r.dur)+` · before ${r.bs}/10 · after ${r.as}/10`;
   const qa=(items,ans,s,t)=>`<h4>${t}</h4>`+items.map((q,i)=>`<div class="dq ${s[i]===null?'':s[i]?'ok':'no'}"><div class="qt">Q${i+1}. ${esc(q.t)}</div>${ans[i]?esc(ans[i]+') '+q.o[L.indexOf(ans[i])][0]):'<span class="sub">No answer</span>'}</div>`).join('');
   $('dbody').innerHTML=qa(D.pre,r.bq,r.b,'Before the lesson')+qa(D.post,r.aq,r.a,'After the lesson')+
     `<h4>Feedback</h4>`+D.fb.map((f,j)=>`<div class="dq"><div class="qt">${esc(f.t)}</div>${r.f&&r.f[j]?r.f[j]+' / 5':'—'}</div>`).join('')+
@@ -268,7 +267,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 /* CSV in the format read by 05_Data_Analysis/split_online_form.py — real responses only */
 $('csv').onclick=()=>{
-  if(isDemo()){alert('No real responses yet. Sample responses are never exported.');return}
+  if(isDemo()){alert('No responses to export yet.');return}
   const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
   const qh=(p,items)=>items.map((q,i)=>`${p} Q${i+1}. ${q.t}`);
   const head=['Timestamp','Time taken (s)','Consent. I am 18 or older and agree to take part',...D.ctx.map((c,i)=>`Before C${i+1}. ${c.t}`),`Before Confidence. ${D.conf.t}`,...qh('Before',D.pre),

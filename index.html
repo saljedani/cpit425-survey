@@ -75,6 +75,7 @@ th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted
 tbody tr{cursor:pointer}tbody tr:hover{background:#f8fafc}tbody tr:last-child td{border-bottom:0}
 .up{color:var(--ok);font-weight:700}.down{color:var(--err);font-weight:700}
 .link{color:var(--brand);font-weight:600}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:#fff1c2;color:#7a5500;vertical-align:1px}
 .quotes{display:grid;gap:10px}
 .quote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 16px}.quote p{margin:0 0 4px}.quote span{color:var(--muted);font-size:13px}
 .toprow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
@@ -115,7 +116,7 @@ dialog::backdrop{background:rgba(15,27,45,.45)}
     </form>
   </div>
   <div id="admin" hidden>
-    <p class="notice" id="pvnote" hidden>Preview — demo responses for checking the layout. The normal link shows only real responses.</p>
+    <p class="notice" id="pvnote" hidden><b>Sample data — these responses are not real.</b> They show how the dashboard will look. Real responses replace them automatically as soon as someone completes the survey on this device.</p>
     <div class="toprow">
       <div><h1>Survey responses</h1><p class="lead" id="count"></p></div>
       <div class="actions" style="margin:0"><button type="button" id="csv">Export CSV</button><button type="button" id="logout">Sign out</button></div>
@@ -211,7 +212,8 @@ render();
 
 /* ---------------- responses ---------------- */
 const preview=()=>location.hash==='#preview';
-const rows=()=>preview()?D.demo:load();
+const isDemo=()=>preview()||!load().length;
+const rows=()=>isDemo()?D.demo:load();
 const sc=(ans,key)=>ans.map((a,i)=>a==null?null:(a===key[i]?1:0));
 const answered=s=>s.filter(x=>x!==null).length;
 const tot=s=>s.reduce((a,b)=>a+(b||0),0);
@@ -228,20 +230,20 @@ function bars(lbl,b,a,n1,n2){return `<div class="row"><div class="lbl">${lbl}</d
 function dist(title,sub,opts,counts,N){const m=Math.max(...counts);return `<div class="card chart"><h3>${title}</h3><p class="sub">${sub}</p>`+
   opts.map((o,j)=>`<div class="row"><div class="lbl">${esc(o)}</div><div class="bl"><div class="track"><div class="fill${counts[j]===m&&m?' top':''}" style="width:${N?counts[j]/N*100:0}%"></div></div><div class="val">${counts[j]} <small>(${N?Math.round(counts[j]/N*100):0}%)</small></div></div></div>`).join('')+'</div>'}
 function renderResults(){
-  $('pvnote').hidden=!preview();
+  $('pvnote').hidden=!isDemo();const SM=isDemo()?' <span class="tag">Sample</span>':'';
   cur=stats(rows());const N=cur.length;
-  $('count').textContent=N?`${N} responses · last response ${fmt(cur[N-1].ts)}`:'No responses yet. Share the survey link to start collecting.';
+  $('count').innerHTML=isDemo()?`${N} sample responses${SM} · not real data`:`${N} responses · last response ${esc(fmt(cur[N-1].ts))}`;
   const vb=cur.filter(r=>r.bv),va=cur.filter(r=>r.av),pair=cur.filter(r=>r.bv&&r.av);
   const mb=mean(vb.map(r=>r.bs*10)),ma=mean(va.map(r=>r.as*10)),gain=mean(pair.map(r=>(r.as-r.bs)*10));
   const pb=mean(pair.map(r=>r.bs*10)),pa=mean(pair.map(r=>r.as*10)),g=pair.length&&pb<100?(pa-pb)/(100-pb):null;
   const useful=cur.filter(r=>r.f&&r.f[6]>=4).length,fN=cur.filter(r=>r.f&&r.f[6]!=null).length;
   $('tiles').innerHTML=[[N,'Total responses'],[`${r0(mb)}% → ${r0(ma)}%`,'Mean quiz score before → after'],
     [gain==null?'—':(gain>=0?'+':'')+gain.toFixed(1)+' pp',`Mean gain, same people (n=${pair.length})${g!=null?' · g = '+g.toFixed(2):''}`],
-    [fN?Math.round(useful/fN*100)+'%':'—','found the activity useful']].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+    [fN?Math.round(useful/fN*100)+'%':'—','found the activity useful']].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}${SM}</span></div>`).join('');
   $('objs').innerHTML=D.obj.map(o=>{const lo=(R,k)=>mean(R.map(r=>mean(o.q.map(q=>r[k][q-1]||0))*100));
     return bars(`<b>${o.c} ${esc(o.s)}</b> · Q${o.q[0]}–Q${o.q[o.q.length-1]}`,lo(vb,'b'),lo(va,'a'),vb.length,va.length)}).join('');
   $('tbody').innerHTML=cur.map((r,k)=>{const d=r.bv&&r.av?(r.as-r.bs):null;
-    return `<tr data-i="${k}"><td>${k+1}</td><td>${fmt(r.ts)}</td><td>${fmtDur(r.dur)}</td><td>${r.bs}/10${r.bv?'':' <small class="sub">(incomplete)</small>'}</td><td>${r.as}/10</td>
+    return `<tr data-i="${k}"><td>${k+1}${SM}</td><td>${fmt(r.ts)}</td><td>${fmtDur(r.dur)}</td><td>${r.bs}/10${r.bv?'':' <small class="sub">(incomplete)</small>'}</td><td>${r.as}/10</td>
     <td class="${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+d}</td><td>${r.bconf??'—'} → ${r.aconf??'—'}</td><td><span class="link">View →</span></td></tr>`}).join('')||'<tr><td colspan="8" class="sub">No responses yet.</td></tr>';
   $('qcharts').innerHTML=D.pre.map((q,i)=>{const b=cur.map(r=>r.b[i]).filter(x=>x!==null),a=cur.map(r=>r.a[i]).filter(x=>x!==null);
     return `<div class="card chart"><h3><span>Q${i+1}</span>${esc(q.lo)}</h3><p class="sub">Before: ${esc(q.t)}<br>After: ${esc(D.post[i].t)}</p>${bars('',b.length?mean(b)*100:null,a.length?mean(a)*100:null,b.length,a.length)}</div>`}).join('');
@@ -250,11 +252,11 @@ function renderResults(){
     <p class="sub">Before ${(mean(cur.filter(r=>r.bconf).map(r=>r.bconf))??0).toFixed(1)} → after ${(mean(cur.filter(r=>r.aconf).map(r=>r.aconf))??0).toFixed(1)}</p></div>`;
   $('fbc').innerHTML=D.fb.map((f,j)=>{const v=cur.map(r=>r.f&&r.f[j]).filter(x=>x),c=[1,2,3,4,5].map(s=>v.filter(x=>x===s).length);
     return dist(esc(f.t),`Mean ${v.length?mean(v).toFixed(1):'—'} / 5 · ${v.length} answers`,['1 Strongly disagree','2 Disagree','3 Neutral','4 Agree','5 Strongly agree'],c,v.length)}).join('');
-  for(const k of ['f8','f9'])$('q'+k.slice(1)).innerHTML=cur.filter(r=>r[k]).map(r=>`<div class="quote"><p>“${esc(r[k])}”</p><span>— Respondent ${r.i+1}</span></div>`).join('')||'<p class="sub">No written answers yet.</p>';
+  for(const k of ['f8','f9'])$('q'+k.slice(1)).innerHTML=cur.filter(r=>r[k]).map(r=>`<div class="quote"><p>“${esc(r[k])}”</p><span>— ${isDemo()?'Sample respondent':'Respondent'} ${r.i+1}${SM}</span></div>`).join('')||'<p class="sub">No written answers yet.</p>';
 }
 $('tbody').addEventListener('click',e=>{
   const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=cur[+tr.dataset.i];
-  $('dname').textContent='Respondent '+(r.i+1);$('ddate').textContent='Submitted '+fmt(r.ts)+' · took '+fmtDur(r.dur)+` · before ${r.bs}/10 · after ${r.as}/10`;
+  $('dname').textContent=(isDemo()?'Sample respondent ':'Respondent ')+(r.i+1)+(isDemo()?' (not real)':'');$('ddate').textContent='Submitted '+fmt(r.ts)+' · took '+fmtDur(r.dur)+` · before ${r.bs}/10 · after ${r.as}/10`;
   const qa=(items,ans,s,t)=>`<h4>${t}</h4>`+items.map((q,i)=>`<div class="dq ${s[i]===null?'':s[i]?'ok':'no'}"><div class="qt">Q${i+1}. ${esc(q.t)}</div>${ans[i]?esc(ans[i]+') '+q.o[L.indexOf(ans[i])][0]):'<span class="sub">No answer</span>'}</div>`).join('');
   $('dbody').innerHTML=qa(D.pre,r.bq,r.b,'Before the lesson')+qa(D.post,r.aq,r.a,'After the lesson')+
     `<h4>Feedback</h4>`+D.fb.map((f,j)=>`<div class="dq"><div class="qt">${esc(f.t)}</div>${r.f&&r.f[j]?r.f[j]+' / 5':'—'}</div>`).join('')+
@@ -266,7 +268,7 @@ $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
 /* CSV in the format read by 05_Data_Analysis/split_online_form.py — real responses only */
 $('csv').onclick=()=>{
-  if(preview()){alert('Export is off in preview mode: demo responses are not exported.');return}
+  if(isDemo()){alert('No real responses yet. Sample responses are never exported.');return}
   const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
   const qh=(p,items)=>items.map((q,i)=>`${p} Q${i+1}. ${q.t}`);
   const head=['Timestamp','Time taken (s)','Consent. I am 18 or older and agree to take part',...D.ctx.map((c,i)=>`Before C${i+1}. ${c.t}`),`Before Confidence. ${D.conf.t}`,...qh('Before',D.pre),

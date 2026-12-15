@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Think Before You Tap · Phishing Awareness</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--ink:#0f1b2d;--muted:#5b6b82;--line:#e2e8f0;--brand:#0b5cad;--brand-soft:#9cc3ec;--accent:#eaf2fc;--err:#b42318;--ok:#15803d;--bef:#9cc3ec;--aft:#0b5cad}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:#0f1b2d;color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#38bdf8,#0b5cad);display:grid;place-items:center;font-style:normal;font-size:15px}
+.logo small{display:block;font-weight:500;font-size:12px;color:#9fb3c8}
+nav{display:flex;gap:8px;align-items:center}
+nav a{white-space:nowrap;color:#cbd5e1;text-decoration:none;padding:7px 14px;border-radius:999px;font-weight:600;font-size:14px}
+nav a.active{background:#fff;color:#0f1b2d}
+nav a.cta{font-size:16px;padding:10px 22px;background:var(--brand);color:#fff}
+nav a.cta.active{background:#fff;color:#0f1b2d}
+main{max-width:980px;margin:0 auto;padding:24px 20px 64px}
+h1{font-size:28px;margin:0 0 8px;letter-spacing:-.3px}
+.lead{color:var(--muted);margin:0 0 6px;max-width:720px}
+.ar{direction:rtl;text-align:right;font-size:.95em;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--brand);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.steps{display:flex;gap:6px;margin:0 0 18px}
+.steps div{flex:1;height:6px;border-radius:9px;background:#dde5ef}
+.steps div.on{background:var(--brand)}
+.stepname{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--brand);font-weight:700;margin:0 0 4px}
+fieldset.q{border:1px solid var(--line);background:#fff;border-radius:14px;padding:18px 20px;margin:0 0 14px}
+fieldset.q legend{float:left;width:100%;padding:0;margin-bottom:12px;font-weight:600;font-size:15.5px}
+fieldset.q legend .ar{display:block;font-weight:500;margin-top:4px}
+fieldset.q.invalid{border-color:var(--err);box-shadow:0 0 0 3px #fde4e1}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;cursor:pointer;clear:both}
+.opt:hover{background:#f8fafc}
+.opt:has(input:checked){background:var(--accent);border-color:var(--brand-soft)}
+.opt input{margin-top:4px;accent-color:var(--brand);width:16px;height:16px;flex:none}
+.opt .ar{display:block;font-size:13.5px}
+.scale{display:flex;gap:8px;clear:both;flex-wrap:wrap}
+.scale label{flex:1;min-width:52px;text-align:center;border:1px solid var(--line);border-radius:10px;padding:10px 4px;cursor:pointer;font-weight:600}
+.scale label:has(input:checked){background:var(--brand);color:#fff;border-color:var(--brand)}
+.scale input{position:absolute;opacity:0}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:6px;clear:both}
+textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;clear:both}
+.err{display:none;color:var(--err);font-size:13px;margin:6px 0 0}.invalid .err{display:block}
+.actions{display:flex;gap:10px;align-items:center;margin-top:20px;flex-wrap:wrap}
+button{font:inherit;font-weight:600;font-size:14px;border-radius:10px;padding:10px 18px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.lesson{display:grid;gap:12px}
+.lesson .card h3{margin:0;font-size:17px}.lesson ul{margin:8px 0 0;padding-left:20px}.lesson li{margin:3px 0}
+.sms{max-width:330px;background:#eef2f7;border-radius:16px;padding:12px 14px;font-size:14px;margin-top:10px}
+.sms b{display:block;font-size:12px;color:var(--muted)}
+.thanks{text-align:center;padding:44px 24px}.thanks .big{font-size:44px}
+.notice{background:#fff8e6;border:1px solid #f5d78e;color:#6b4e00;border-radius:10px;padding:8px 12px;font-size:13px;margin:0 0 16px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 8px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.tile>b{display:block;font-size:30px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.tile span{color:var(--muted);font-size:13px}
+h2.sec{font-size:19px;margin:30px 0 12px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart h3{font-size:14.5px;margin:0 0 2px;font-weight:600}.chart h3 span{color:var(--brand);margin-right:4px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.row{margin:9px 0}.lbl{font-size:13.5px;margin-bottom:3px}
+.bl{display:flex;align-items:center;gap:10px;margin:2px 0}
+.track{flex:1;height:9px;background:#eef2f7;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--brand-soft);border-radius:99px}.fill.top,.fill.a{background:var(--aft)}.fill.b{background:var(--bef)}
+.val{min-width:64px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums}.val small{color:var(--muted)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:0 0 6px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#f8fafc}
+tbody tr{cursor:pointer}tbody tr:hover{background:#f8fafc}tbody tr:last-child td{border-bottom:0}
+.up{color:var(--ok);font-weight:700}.down{color:var(--err);font-weight:700}
+.link{color:var(--brand);font-weight:600}
+.quotes{display:grid;gap:10px}
+.quote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:10px;padding:12px 16px}.quote p{margin:0 0 4px}.quote span{color:var(--muted);font-size:13px}
+.toprow{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+dialog{border:0;border-radius:16px;padding:0;max-width:680px;width:92vw;box-shadow:0 20px 60px rgba(15,27,45,.3)}
+dialog::backdrop{background:rgba(15,27,45,.45)}
+.dhead{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff}
+.dhead h3{margin:0}.dbody{padding:6px 22px 20px;max-height:70vh;overflow:auto}
+.dq{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.dq .qt{font-size:12.5px;color:var(--muted)}
+.dq.ok::before{content:"✔ ";color:var(--ok)}.dq.no::before{content:"✘ ";color:var(--err)}
+.login{max-width:400px;margin:40px auto;text-align:center}.login .lock{font-size:34px}
+.login form{text-align:left;margin-top:18px;display:grid;gap:14px}
+.login label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.login input{font:inherit;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.lerr{color:var(--err);font-size:13.5px;margin:0}
+@media (max-width:720px){.tiles{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}h1{font-size:23px}nav a{padding:7px 10px}nav a.cta{padding:9px 14px;font-size:15px}.logo small{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><i>🛡️</i><div>Think Before You Tap<small>فكّر قبل أن تضغط · CPIT-425</small></div></div>
+  <nav><a href="#survey" data-r="survey" class="cta">Take survey</a><a href="#responses" data-r="responses">🔒 Admin</a></nav>
+</div></header>
+
+<main>
+<section id="survey" class="view">
+  <div id="sv"></div>
+</section>
+
+<section id="responses" class="view" hidden>
+  <div id="login" class="card login">
+    <div class="lock">🔒</div><h1>Admin sign in</h1>
+    <p class="lead">Responses are only visible to the project team.</p>
+    <form id="loginForm" autocomplete="off">
+      <label>Username<input id="lu" type="text" required></label>
+      <label>Password<input id="lp" type="password" required></label>
+      <p class="lerr" id="lerr" hidden>Incorrect username or password.</p>
+      <button type="submit" class="primary" style="width:100%">Sign in</button>
+    </form>
+  </div>
+  <div id="admin" hidden>
+    <p class="notice" id="pvnote" hidden>Preview — demo responses for checking the layout. The normal link shows only real responses.</p>
+    <div class="toprow">
+      <div><h1>Survey responses</h1><p class="lead" id="count"></p></div>
+      <div class="actions" style="margin:0"><button type="button" id="csv">Export CSV</button><button type="button" id="logout">Sign out</button></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <h2 class="sec">Learning objectives · before vs after</h2>
+    <div class="card"><div class="legend"><span><i style="background:var(--bef)"></i>Before lesson</span><span><i style="background:var(--aft)"></i>After lesson</span><span>Target ≥ 80%</span></div><div id="objs"></div></div>
+    <h2 class="sec">Respondents</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>#</th><th>Submitted</th><th>Time taken</th><th>Before</th><th>After</th><th>Change</th><th>Confidence</th><th></th></tr></thead>
+      <tbody id="tbody"></tbody></table></div>
+    <h2 class="sec">Accuracy by question</h2>
+    <div class="charts" id="qcharts"></div>
+    <h2 class="sec">About the respondents</h2>
+    <div class="charts" id="ctx"></div>
+    <h2 class="sec">Feedback</h2>
+    <div class="charts" id="fbc"></div>
+    <h2 class="sec">In their own words</h2>
+    <div class="charts"><div><h3 style="font-size:15px">Most useful thing learned</h3><div class="quotes" id="q8"></div></div><div><h3 style="font-size:15px">How to improve</h3><div class="quotes" id="q9"></div></div></div>
+    <p class="sub" style="margin-top:24px">Knowledge measured right after a short lesson shows short-term understanding, not a change in behaviour.</p>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dhead"><div><h3 id="dname"></h3><span class="sub" id="ddate"></span></div><button type="button" id="dclose">Close</button></div><div class="dbody" id="dbody"></div></dialog>
+
+<script>
+{
+const D={"pre": [{"n": 1, "lo": "LO1", "t": "Which statement best describes social engineering?", "ar": "أيّ العبارات التالية تصف الهندسة الاجتماعية بشكل أفضل؟", "o": [["Malware that encrypts the files on a device", "برنامج خبيث يشفّر ملفات الجهاز"], ["Manipulating people into revealing information or taking unsafe actions", "التلاعب بالأشخاص لدفعهم إلى كشف معلومات أو القيام بتصرفات غير آمنة"], ["Breaking into a Wi-Fi router by guessing its password", "اختراق جهاز الواي فاي بتخمين كلمة المرور"], ["A programming error in a website", "خطأ برمجي في موقع إلكتروني"]]}, {"n": 2, "lo": "LO1", "t": "You receive this SMS: “Your parcel could not be delivered. Pay a 5.75 SAR redelivery fee within 12 hours: sa-parcel-track.example/pay”. What is the strongest warning sign?", "ar": "وصلتك هذه الرسالة: «تعذّر توصيل شحنتك. ادفع رسوم إعادة توصيل 5.75 ريال خلال 12 ساعة: sa-parcel-track.example/pay». ما أقوى علامة تحذيرية؟", "o": [["The message is short", "الرسالة قصيرة"], ["An urgent deadline combined with a payment link to an unfamiliar domain", "مهلة عاجلة مع رابط دفع لنطاق غير معروف"], ["It arrived in the afternoon", "وصلت في فترة الظهيرة"], ["It mentions a parcel", "تذكر كلمة شحنة"]]}, {"n": 3, "lo": "LO1", "t": "A caller says he works in your bank's fraud department. He asks you to read him the verification code you just received by SMS “to cancel a suspicious transaction”. What is happening?", "ar": "اتصل بك شخص يقول إنه من قسم مكافحة الاحتيال في بنكك، وطلب منك قراءة رمز التحقق الذي وصلك للتو «لإلغاء عملية مشبوهة». ماذا يحدث؟", "o": [["A normal bank security procedure", "إجراء أمني طبيعي من البنك"], ["It is safe because the caller knows your name", "آمن لأن المتصل يعرف اسمك"], ["Voice phishing (vishing): banks do not ask customers to share one-time codes", "تصيّد صوتي: البنوك لا تطلب من العملاء مشاركة رموز التحقق"], ["It is safe if the caller ID shows a bank-like number", "آمن إذا ظهر رقم يشبه رقم البنك"]]}, {"n": 4, "lo": "LO1", "t": "A message says: “Only the first 50 students who register in the next hour will receive a 3,000 SAR scholarship.” Which manipulation techniques does it use?", "ar": "رسالة تقول: «أول 50 طالبًا يسجّلون خلال الساعة القادمة فقط سيحصلون على منحة 3,000 ريال». ما أساليب التلاعب المستخدمة؟", "o": [["Urgency and scarcity", "الاستعجال والندرة"], ["Reciprocity only", "المعاملة بالمثل فقط"], ["No manipulation technique is used", "لا يوجد أي أسلوب تلاعب"], ["A technical software exploit", "استغلال ثغرة برمجية تقنية"]]}, {"n": 5, "lo": "LO2", "t": "Which address is the real Saudi government domain?", "ar": "أيّ العناوين التالية هو النطاق الحكومي السعودي الحقيقي؟", "o": [["my.gov.sa", "my.gov.sa"], ["my-gov-sa.example.com", "my-gov-sa.example.com"], ["my.gov.sa.secure-login.example", "my.gov.sa.secure-login.example"], ["mygov-sa.example", "mygov-sa.example"]]}, {"n": 6, "lo": "LO2", "t": "An email from “IT Help Desk” says your university email password expires today and gives a link to “keep the same password”. What should you do?", "ar": "وصلك بريد من «الدعم الفني» يقول إن كلمة مرور بريدك الجامعي تنتهي اليوم، ويضع رابطًا «للاحتفاظ بكلمة المرور نفسها». ماذا تفعل؟", "o": [["Click the link quickly so you do not lose access", "أضغط الرابط بسرعة حتى لا أفقد الدخول"], ["Reply to the email and ask if it is real", "أردّ على البريد وأسأل إن كان حقيقيًا"], ["Open the university portal yourself or contact IT through its official contact details", "أفتح بوابة الجامعة بنفسي أو أتواصل مع الدعم الفني عبر قنواته الرسمية"], ["Forward it to classmates to warn them", "أعيد توجيهه لزملائي لتحذيرهم"]]}, {"n": 7, "lo": "LO2", "t": "A sticker on a cafeteria poster says “Scan for free campus Wi-Fi” and the QR code opens a page asking for your university username and password. What is the safest action?", "ar": "ملصق في الكافتيريا يقول «امسح للحصول على واي فاي مجاني»، والرمز يفتح صفحة تطلب اسم المستخدم وكلمة المرور الجامعية. ما التصرف الأكثر أمانًا؟", "o": [["Enter your details because it is on campus", "أدخل بياناتي لأن الملصق داخل الجامعة"], ["Do not enter credentials; check the address and confirm the service with IT through official channels", "لا أدخل بياناتي؛ أتحقق من العنوان وأتأكد من الخدمة عبر القنوات الرسمية للدعم الفني"], ["Scan it again to make sure it works", "أمسح الرمز مرة أخرى للتأكد"], ["Share the QR code with friends first", "أشارك الرمز مع الأصدقاء أولًا"]]}, {"n": 8, "lo": "LO3", "t": "Which password practice is the most secure?", "ar": "أيّ ممارسة لكلمات المرور هي الأكثر أمانًا؟", "o": [["Using one strong password for every account", "استخدام كلمة مرور قوية واحدة لكل الحسابات"], ["A long, unique passphrase for each account, kept in a password manager", "عبارة مرور طويلة وفريدة لكل حساب، محفوظة في مدير كلمات مرور"], ["Changing the password every month by adding a number", "تغيير كلمة المرور شهريًا بإضافة رقم"], ["A short password such as P@ss1", "كلمة مرور قصيرة مثل P@ss1"]]}, {"n": 9, "lo": "LO3", "t": "Why does multi-factor authentication (MFA) improve account security?", "ar": "لماذا يحسّن التحقق متعدد العوامل (MFA) أمان الحساب؟", "o": [["A stolen password alone is usually not enough to sign in", "كلمة المرور المسروقة وحدها لا تكفي عادةً لتسجيل الدخول"], ["It means passwords no longer need to be kept secret", "لم يعد من الضروري إبقاء كلمة المرور سرية"], ["It stops every phishing message from arriving", "يمنع وصول جميع رسائل التصيّد"], ["It makes signing in faster", "يجعل تسجيل الدخول أسرع"]]}, {"n": 10, "lo": "LO3", "t": "You realise you typed your university password into a suspicious page. What should you do first?", "ar": "اكتشفت أنك أدخلت كلمة مرورك الجامعية في صفحة مشبوهة. ماذا تفعل أولًا؟", "o": [["Wait to see whether anything bad happens", "أنتظر لأرى إن حدث شيء سيئ"], ["Tell no one because it is embarrassing", "لا أخبر أحدًا لأن الأمر محرج"], ["Only delete the email", "أحذف البريد فقط"], ["Change the password through the official site, check MFA and report it to university IT", "أغيّر كلمة المرور عبر الموقع الرسمي، وأتأكد من التحقق متعدد العوامل، وأبلغ الدعم الفني بالجامعة"]]}], "post": [{"n": 1, "lo": "LO1", "t": "Which statement best describes phishing?", "ar": "أيّ العبارات التالية تصف التصيّد الاحتيالي بشكل أفضل؟", "o": [["A fraudulent message that pretends to come from a trusted source to trick you into clicking, paying or sharing information", "رسالة احتيالية تدّعي أنها من جهة موثوقة لخداعك للضغط أو الدفع أو مشاركة معلومات"], ["A slow internet connection", "اتصال إنترنت بطيء"], ["An antivirus update", "تحديث لبرنامج مكافحة الفيروسات"], ["A hardware failure in a phone", "عطل في عتاد الهاتف"]]}, {"n": 2, "lo": "LO1", "t": "You receive this SMS: “Bank Al-Wadi: your account is suspended. Update your data within 24 hours: wadi-update.example/login”. What is the strongest warning sign?", "ar": "وصلتك هذه الرسالة: «بنك الوادي: تم إيقاف حسابك. حدّث بياناتك خلال 24 ساعة: wadi-update.example/login». ما أقوى علامة تحذيرية؟", "o": [["The bank's name appears in the message", "ظهور اسم البنك في الرسالة"], ["It was sent in Arabic", "الرسالة باللغة العربية"], ["A threat of suspension with a deadline and a login link to an unfamiliar domain", "تهديد بإيقاف الحساب مع مهلة ورابط دخول لنطاق غير معروف"], ["It is less than 160 characters", "أقل من 160 حرفًا"]]}, {"n": 3, "lo": "LO1", "t": "A WhatsApp message from a number using your friend's photo says: “I sent you a 6-digit code by mistake, please forward it to me.” What is happening?", "ar": "رسالة واتساب من رقم يستخدم صورة صديقك تقول: «أرسلت لك رمزًا من 6 أرقام بالخطأ، أرسله لي من فضلك». ماذا يحدث؟", "o": [["A normal request between friends", "طلب عادي بين الأصدقاء"], ["An account-takeover attempt: the code could let someone register your WhatsApp on their device", "محاولة للاستيلاء على الحساب: الرمز قد يتيح لشخص تسجيل واتساب الخاص بك على جهازه"], ["It is safe because the profile photo is your friend's", "آمن لأن صورة الحساب لصديقك"], ["A WhatsApp system update", "تحديث من نظام واتساب"]]}, {"n": 4, "lo": "LO1", "t": "A message says: “Congratulations! You were selected for a remote job paying 9,000 SAR per month with no interview. Pay a 250 SAR registration fee today to secure your place.” Which manipulation techniques does it use?", "ar": "رسالة تقول: «مبروك! تم اختيارك لوظيفة عن بُعد براتب 9,000 ريال شهريًا بدون مقابلة. ادفع رسوم تسجيل 250 ريال اليوم لحجز مقعدك». ما أساليب التلاعب المستخدمة؟", "o": [["An offer that is too good to be true, combined with urgency", "عرض أفضل من أن يكون حقيقيًا مع الاستعجال"], ["Social proof only", "الدليل الاجتماعي فقط"], ["No manipulation technique is used", "لا يوجد أي أسلوب تلاعب"], ["A technical software exploit", "استغلال ثغرة برمجية تقنية"]]}, {"n": 5, "lo": "LO2", "t": "Which address belongs to the domain kau.edu.sa?", "ar": "أيّ العناوين التالية يتبع النطاق kau.edu.sa؟", "o": [["kau.edu.sa.login-portal.example", "kau.edu.sa.login-portal.example"], ["kau-edu-sa.example", "kau-edu-sa.example"], ["portal.kau.edu.sa", "portal.kau.edu.sa"], ["secure-kau.example/edu.sa", "secure-kau.example/edu.sa"]]}, {"n": 6, "lo": "LO2", "t": "A WhatsApp message from an unknown number claims to be your bank and sends a link to “update your card”. What should you do?", "ar": "رسالة واتساب من رقم غير معروف تدّعي أنها من بنكك وترسل رابطًا «لتحديث بطاقتك». ماذا تفعل؟", "o": [["Open the link to check what it says", "أفتح الرابط لأرى محتواه"], ["Reply and ask for the employee's name", "أردّ وأطلب اسم الموظف"], ["Ignore the link and contact the bank through its official app or the number on your card", "أتجاهل الرابط وأتواصل مع البنك عبر تطبيقه الرسمي أو الرقم المدوّن على البطاقة"], ["Forward it to family members", "أعيد توجيهه لأفراد العائلة"]]}, {"n": 7, "lo": "LO2", "t": "An email about a “missed delivery” asks you to scan a QR code to reschedule, and the code opens a page asking for your card details. What is the safest action?", "ar": "بريد عن «شحنة لم تُسلَّم» يطلب منك مسح رمز QR لإعادة الجدولة، والرمز يفتح صفحة تطلب بيانات بطاقتك. ما التصرف الأكثر أمانًا؟", "o": [["Enter the card details because the amount is small", "أدخل بيانات البطاقة لأن المبلغ صغير"], ["Scan it on a second phone to be sure", "أمسحه بهاتف آخر للتأكد"], ["Do not enter details; check the shipment through the courier's official app or website", "لا أدخل البيانات؛ أتحقق من الشحنة عبر التطبيق أو الموقع الرسمي لشركة الشحن"], ["Reply to the email with your address", "أردّ على البريد بعنواني"]]}, {"n": 8, "lo": "LO3", "t": "Which is the strongest choice for your university account password?", "ar": "ما الخيار الأقوى لكلمة مرور حسابك الجامعي؟", "o": [["Ahmed2005!", "Ahmed2005!"], ["Your student ID number", "رقمك الجامعي"], ["The same password as your personal email with one capital letter added", "كلمة مرور بريدك الشخصي نفسها مع إضافة حرف كبير"], ["A unique passphrase of several random words (15+ characters) not used anywhere else", "عبارة مرور فريدة من عدة كلمات عشوائية (15 حرفًا فأكثر) غير مستخدمة في أي مكان آخر"]]}, {"n": 9, "lo": "LO3", "t": "Your phone shows an MFA sign-in approval request that you did not start. What should you do?", "ar": "ظهر على هاتفك طلب موافقة لتسجيل الدخول (MFA) لم تقم أنت ببدئه. ماذا تفعل؟", "o": [["Approve it so the notifications stop", "أوافق عليه حتى تتوقف الإشعارات"], ["Deny it, change your password and report it", "أرفضه، وأغيّر كلمة المرور، وأبلغ عنه"], ["Ignore it and keep the same password", "أتجاهله وأُبقي كلمة المرور نفسها"], ["Turn off MFA", "أوقف التحقق متعدد العوامل"]]}, {"n": 10, "lo": "LO3", "t": "You entered your bank card details on a fake delivery page. What should you do first?", "ar": "أدخلت بيانات بطاقتك البنكية في صفحة توصيل مزيفة. ماذا تفعل أولًا؟", "o": [["Wait for the next bank statement", "أنتظر كشف الحساب القادم"], ["Contact your bank immediately through its official number to block the card, then report the message", "أتواصل مع البنك فورًا عبر رقمه الرسمي لإيقاف البطاقة، ثم أبلغ عن الرسالة"], ["Delete the SMS and forget about it", "أحذف الرسالة وأنسى الأمر"], ["Post the card number online to warn others", "أنشر رقم البطاقة على الإنترنت لتحذير الآخرين"]]}], "keyPre": "BBCAACBBAD", "keyPost": "ACBACCCDBB", "ctx": [{"k": "c1", "t": "Have you received cybersecurity awareness training before?", "ar": "هل تلقيت تدريبًا توعويًا في الأمن السيبراني من قبل؟", "o": ["Yes / نعم", "No / لا", "Not sure / لست متأكدًا"], "m": false}, {"k": "c2", "t": "In the past 12 months, have you received a message you suspected was a scam?", "ar": "خلال الأشهر الـ12 الماضية، هل وصلتك رسالة اشتبهت أنها احتيال؟", "o": ["Yes / نعم", "No / لا", "Not sure / لست متأكدًا"], "m": false}, {"k": "c3", "t": "Where did you see suspicious messages? (select all that apply)", "ar": "أين رأيت رسائل مشبوهة؟ (اختر كل ما ينطبق)", "o": ["SMS / رسائل نصية", "WhatsApp / واتساب", "Email / بريد إلكتروني", "Phone call / مكالمة", "Social media / وسائل التواصل", "QR code / رمز QR", "None / لا شيء"], "m": true}], "conf": {"t": "How confident are you that you can recognize a phishing message?", "ar": "ما مدى ثقتك في قدرتك على التعرّف على رسالة تصيّد؟"}, "fb": [{"k": "f1", "t": "The content was clear and easy to understand.", "ar": "كان المحتوى واضحًا وسهل الفهم."}, {"k": "f2", "t": "The examples were relevant to me as a university student.", "ar": "كانت الأمثلة مرتبطة بي كطالب جامعي."}, {"k": "f3", "t": "I feel more confident identifying phishing messages.", "ar": "أشعر بثقة أكبر في التعرّف على رسائل التصيّد."}, {"k": "f4", "t": "I intend to enable MFA on my important accounts.", "ar": "أنوي تفعيل التحقق متعدد العوامل في حساباتي المهمة."}, {"k": "f5", "t": "I know how to report a suspicious message.", "ar": "أعرف كيف أبلّغ عن رسالة مشبوهة."}, {"k": "f6", "t": "The activity length was appropriate.", "ar": "كانت مدة الجلسة مناسبة."}, {"k": "f7", "t": "Overall, the activity was useful.", "ar": "بشكل عام، كانت الجلسة مفيدة."}], "fbo": [{"k": "f8", "t": "What was the most useful thing you learned?", "ar": "ما أكثر شيء مفيد تعلمته؟"}, {"k": "f9", "t": "How could we improve this activity?", "ar": "كيف يمكننا تحسين هذه الجلسة؟"}], "lesson": [{"t": "Eight scams students meet", "ar": "ثماني حيل شائعة بين الطلاب", "b": ["Fake parcel SMS asking for a small redelivery fee", "Bank alerts: “your account is suspended”", "Fake university IT: “your password expires today”", "A caller asking for the code you just received", "WhatsApp: “I sent you a code by mistake”", "Jobs or scholarships that ask you to pay a fee", "QR stickers that open a login page", "Prizes and “first 50 students only” offers"]}, {"t": "The warning signs", "ar": "العلامات التحذيرية", "b": ["Urgency or a deadline", "Fear: suspension, fines, legal action", "A reward that is too good to be true", "Someone claiming authority: bank, IT, government", "A request for a password, one-time code or card number", "A link whose real owner is not the official site"]}, {"t": "Read the link", "ar": "اقرأ الرابط", "b": ["The owner is the part just before the first single “/”, read from right to left", "portal.kau.edu.sa/login → owner is kau.edu.sa ✔", "kau.edu.sa.login-update.example/ → owner is login-update.example ✘", "Official Saudi government sites end with gov.sa", "For a QR code, read the address preview before opening it"]}, {"t": "Four habits", "ar": "أربع عادات", "b": ["Verify independently: open the official app or call the number on your card", "Use long, unique passphrases (15+ characters)", "Turn on multi-factor authentication (MFA)", "Never share verification codes; deny sign-in requests you did not start"]}, {"t": "If you clicked", "ar": "إذا ضغطت على رابط", "b": ["Close the page", "Change the password from the official site or app; sign out other sessions", "Entered card details? Call your bank immediately", "Turn on MFA", "Report: forward fraudulent SMS to 330330 and tell your university IT help desk"]}], "obj": [{"c": "LO1", "s": "Recognize", "q": [1, 2, 3, 4]}, {"c": "LO2", "s": "Verify", "q": [5, 6, 7]}, {"c": "LO3", "s": "Protect & respond", "q": [8, 9, 10]}], "demo": [{"ts": "2026-12-10T09:00:00", "dur": 606, "c1": 2, "c2": 0, "c3": [1, 3], "bconf": 4, "bq": ["B", "B", "D", "B", "D", "D", "C", "D", "A", "D"], "lesson": 0, "aconf": 3, "aq": ["A", "C", "A", "A", "C", "C", "C", "D", "B", "B"], "f": [4, 4, 4, 5, 4, 5, 5], "f8": "Reading the real owner of a link from right to left.", "f9": "Add more real examples in Arabic."}, {"ts": "2026-12-10T14:17:00", "dur": 683, "c1": 0, "c2": 2, "c3": [0, 3], "bconf": 2, "bq": ["B", "B", "A", "A", "A", "D", "B", "B", "D", "D"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "C", "A", "C", "C", "C", "D", "B", "B"], "f": [5, 5, 5, 5, 5, 5, 5], "f8": "Never share the verification code, even with a friend.", "f9": "Make it a short video."}, {"ts": "2026-12-10T19:34:00", "dur": 605, "c1": 0, "c2": 0, "c3": [1, 2], "bconf": 2, "bq": ["A", "B", "A", "A", "A", "C", "A", "B", "C", "C"], "lesson": 0, "aconf": 3, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [5, 5, 5, 5, 5, 4, 3], "f8": "The QR sticker trick, I did not know that.", "f9": ""}, {"ts": "2026-12-10T13:51:00", "dur": 575, "c1": 1, "c2": 1, "c3": [4, 5], "bconf": 3, "bq": ["B", "B", "D", "A", "A", "C", "A", "B", "A", "D"], "lesson": 0, "aconf": 3, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [5, 5, 4, 4, 5, 5, 4], "f8": "How to check the domain before logging in.", "f9": "Shorter lesson part."}, {"ts": "2026-12-11T18:08:00", "dur": 872, "c1": 2, "c2": 0, "c3": [0, 2, 4], "bconf": 2, "bq": ["A", "B", "C", "A", "B", "A", "D", "D", "C", "D"], "lesson": 1, "aconf": 3, "aq": ["D", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [5, 5, 4, 5, 5, 5, 5], "f8": "That banks never ask for the code by phone.", "f9": "Add a small game at the end."}, {"ts": "2026-12-11T12:25:00", "dur": 585, "c1": 1, "c2": 0, "c3": [1, 2], "bconf": 3, "bq": ["C", "B", "C", "A", "A", "C", "B", null, null, "D"], "lesson": 1, "aconf": 4, "aq": ["A", "C", "D", "A", "C", "B", "D", "D", "B", "B"], "f": [4, 5, 5, 3, 5, 4, 4], "f8": "", "f9": ""}, {"ts": "2026-12-11T17:42:00", "dur": 640, "c1": 1, "c2": 2, "c3": [1, 4, 5], "bconf": 3, "bq": ["B", "A", "D", "B", "A", "C", "C", "B", "C", "A"], "lesson": 0, "aconf": 3, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [4, 3, 5, 5, 5, 5, 5], "f8": "The 330330 number for reporting SMS.", "f9": "Share it with first-year students."}, {"ts": "2026-12-11T11:59:00", "dur": 589, "c1": 1, "c2": 2, "c3": [1, 3], "bconf": 2, "bq": ["B", "D", "A", "C", "D", "C", "C", "D", "C", "D"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "D", "D", "C", "C", "D", "D", "B", "B"], "f": [5, 5, 4, 4, 3, 3, 5], "f8": "", "f9": ""}, {"ts": "2026-12-12T16:16:00", "dur": 590, "c1": 2, "c2": 0, "c3": [2], "bconf": 4, "bq": ["B", "B", "A", "C", "A", "C", "C", "B", "A", "D"], "lesson": 0, "aconf": 5, "aq": ["A", "B", "D", "B", "D", "C", "C", "B", "D", "B"], "f": [3, 4, 4, 5, 5, 5, 5], "f8": "MFA and long passphrases.", "f9": "Add more real examples in Arabic."}, {"ts": "2026-12-12T10:33:00", "dur": 764, "c1": 1, "c2": 1, "c3": [0, 1], "bconf": 2, "bq": ["B", "C", "A", "C", "A", "C", "C", "B", "C", "A"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "B", "A", "D", "C", "D", "D", "A", "B"], "f": [4, 4, 5, 4, 3, 3, 4], "f8": "Reading the real owner of a link from right to left.", "f9": "Make it a short video."}, {"ts": "2026-12-12T15:50:00", "dur": 545, "c1": 1, "c2": 0, "c3": [1, 5], "bconf": 3, "bq": ["B", "B", "A", "D", "A", "D", "C", "B", "A", "D"], "lesson": 1, "aconf": 3, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "C"], "f": [4, 5, 3, 5, 4, 4, 5], "f8": "Never share the verification code, even with a friend.", "f9": ""}, {"ts": "2026-12-12T09:07:00", "dur": 466, "c1": 1, "c2": 0, "c3": [0, 1, 3], "bconf": 3, "bq": ["A", "C", "C", "A", "A", "C", "A", "B", "C", "B"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "B", "A", "C", "C", "C", "B", "C", "B"], "f": [4, 4, 5, 4, 3, 5, 3], "f8": "The QR sticker trick, I did not know that.", "f9": "Shorter lesson part."}, {"ts": "2026-12-13T14:24:00", "dur": 728, "c1": 0, "c2": 1, "c3": [2], "bconf": 3, "bq": ["B", "B", "B", "C", "A", "C", "A", "B", "A", "D"], "lesson": 0, "aconf": 5, "aq": ["D", "C", "B", "B", "C", "C", "C", "D", "B", "B"], "f": [3, 4, 5, 5, 5, 4, 4], "f8": "How to check the domain before logging in.", "f9": "Add a small game at the end."}, {"ts": "2026-12-13T19:41:00", "dur": 762, "c1": 1, "c2": 2, "c3": [0, 1, 5], "bconf": 2, "bq": ["B", "B", "B", "C", "A", "C", "C", "A", "A", "C"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "B", "A", "C", "D", "C", "D", "C", "B"], "f": [3, 4, 5, 5, 4, 5, 3], "f8": "That banks never ask for the code by phone.", "f9": ""}, {"ts": "2026-12-13T13:58:00", "dur": 710, "c1": 1, "c2": 0, "c3": [4], "bconf": 2, "bq": ["B", "A", "C", "A", "B", "D", "B", "D", "C", "C"], "lesson": 0, "aconf": 4, "aq": ["B", "C", "A", "C", "C", "C", "C", "D", "D", "B"], "f": [5, 3, 4, 4, 5, 4, 5], "f8": "", "f9": "Share it with first-year students."}, {"ts": "2026-12-13T18:15:00", "dur": 637, "c1": 2, "c2": 0, "c3": [2, 5], "bconf": 3, "bq": ["B", "B", "C", "A", "A", "B", "B", "B", "A", "C"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [3, 5, 5, 5, 5, 5, 3], "f8": "The 330330 number for reporting SMS.", "f9": ""}, {"ts": "2026-12-14T12:32:00", "dur": 681, "c1": 1, "c2": 0, "c3": [2, 5], "bconf": 2, "bq": ["A", "B", "C", "A", "B", "A", "B", "A", "D", "D"], "lesson": 0, "aconf": 3, "aq": ["C", "C", "A", "A", "A", "C", "D", "D", "D", "B"], "f": [4, 5, 4, 4, 3, 5, 4], "f8": "", "f9": "Add more real examples in Arabic."}, {"ts": "2026-12-14T17:49:00", "dur": 776, "c1": 2, "c2": 2, "c3": [0, 3, 5], "bconf": 3, "bq": ["D", "D", "C", "C", "A", "A", "B", "C", "A", "D"], "lesson": 0, "aconf": 4, "aq": ["A", "C", "B", "A", "C", "C", "C", "D", "B", "B"], "f": [3, 4, 5, 4, 4, 5, 4], "f8": "MFA and long passphrases.", "f9": "Make it a short video."}]};
+const L='ABCD',KEY='cpit425_tbyt_responses';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let mem=[];
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return mem}};
+const save=v=>{mem=v;try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}};
+const fmt=d=>new Date(d).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+const fmtDur=s=>s?Math.floor(s/60)+'m '+String(s%60).padStart(2,'0')+'s':'—';
+const bi=(t,ar)=>`${esc(t)}<span class="ar" lang="ar">${esc(ar)}</span>`;
+
+/* ---------------- survey ---------------- */
+const STEPS=['Welcome','Part 1 · Before','Part 2 · Lesson','Part 3 · After','Part 4 · Feedback'];
+let step=0,A={},started=null,warned=false;
+function stepsBar(){return `<div class="steps">${STEPS.map((_,i)=>`<div class="${i<=step?'on':''}"></div>`).join('')}</div><p class="stepname">${STEPS[step]}</p>`}
+function mc(name,q,opts){return `<fieldset class="q" id="f-${name}"><legend>${q}</legend>${opts.map((o,j)=>`<label class="opt"><input type="radio" name="${name}" value="${j}"><span>${o}</span></label>`).join('')}<p class="err">Please answer this question.</p></fieldset>`}
+function cb(name,q,opts){return `<fieldset class="q" id="f-${name}"><legend>${q}</legend>${opts.map((o,j)=>`<label class="opt"><input type="checkbox" name="${name}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</fieldset>`}
+function scale(name,q,lo,hi){return `<fieldset class="q" id="f-${name}"><legend>${q}</legend><div class="scale">${[1,2,3,4,5].map(v=>`<label><input type="radio" name="${name}" value="${v}">${v}</label>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div></fieldset>`}
+function quiz(items,pfx){return items.map((q,i)=>mc(pfx+i,`${i+1}. ${bi(q.t,q.ar)}`,q.o.map((o,j)=>`<b>${L[j]})</b> ${bi(o[0],o[1])}`))).join('')}
+function render(){
+  let h='';
+  if(step===0){h=`<div class="card"><h1>How well can you spot a scam?</h1><h2 class="ar" style="font-size:20px;margin:0 0 10px">هل تستطيع كشف رسائل الاحتيال؟</h2>
+    <p class="lead">A 10-minute activity by a CPIT-425 student group (FCIT, King Abdulaziz University): a short quiz, a 5-minute lesson on phishing and social engineering, the quiz again with new questions, and quick feedback.</p>
+    <p class="lead">Participation is voluntary and anonymous. We do not ask for your name, ID, phone number, email or any password, and you may skip any question.</p>
+    <p class="ar">المشاركة اختيارية ومجهولة الهوية. لا نطلب اسمك أو رقمك الجامعي أو جوالك أو بريدك أو أي كلمة مرور.</p>
+    <div class="meta"><span class="chip">⏱ About 10 minutes</span><span class="chip">🔒 Anonymous</span><span class="chip">🇸🇦 English · عربي</span></div></div><br>
+    ${mc('consent','I am 18 or older and agree to take part. <span class="ar">عمري 18 سنة أو أكثر وأوافق على المشاركة.</span>',['Yes, I agree / نعم أوافق','No / لا'])}`}
+  if(step===1){h=D.ctx.map(c=>c.m?cb(c.k,bi(c.t,c.ar),c.o):mc(c.k,bi(c.t,c.ar),c.o.map(esc))).join('')+
+    scale('bconf',bi(D.conf.t,D.conf.ar),'1 · Not confident','5 · Very confident')+
+    `<p class="lead" style="margin:18px 0 10px"><b>Quiz — answer with what you know now. It is fine not to know.</b></p>`+quiz(D.pre,'bq')}
+  if(step===2){h=`<div class="lesson">${D.lesson.map((l,i)=>`<div class="card"><h3>${i+1}. ${esc(l.t)} <span class="ar" style="display:inline;float:right">${esc(l.ar)}</span></h3><ul>${l.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${i===0?`<div class="sms"><b>Text message · fictional example</b>Your parcel could not be delivered. Pay a 5.75 SAR redelivery fee within 12 hours: sa-parcel-track.example/pay</div>`:''}</div>`).join('')}</div><br>`+
+    mc('lesson','I have read the five points above. <span class="ar">قرأت النقاط الخمس.</span>',['Yes / نعم','Partly / جزئيًا'])}
+  if(step===3){h=scale('aconf',bi(D.conf.t,D.conf.ar),'1 · Not confident','5 · Very confident')+
+    `<p class="lead" style="margin:18px 0 10px"><b>New questions on the same skills.</b></p>`+quiz(D.post,'aq')}
+  if(step===4){h=D.fb.map(f=>scale(f.k,bi(f.t,f.ar),'1 · Strongly disagree','5 · Strongly agree')).join('')+
+    D.fbo.map(f=>`<fieldset class="q"><legend>${bi(f.t,f.ar)} <em class="sub">(optional)</em></legend><textarea name="${f.k}" rows="3" maxlength="500"></textarea></fieldset>`).join('')}
+  if(step===5){h=`<div class="card thanks"><div class="big">✅</div><h1>Thank you</h1><p class="lead" style="margin:0 auto 6px">Remember: pause, read the link, verify through the official channel, never share codes, report.</p><p class="ar" style="text-align:center">توقّف، اقرأ الرابط، تحقّق من القناة الرسمية، لا تشارك الرموز، وأبلغ.</p><div class="actions" style="justify-content:center"><button type="button" id="again">Submit another response</button></div></div>`;
+    $('sv').innerHTML=h;$('again').onclick=()=>{step=0;A={};render()};return}
+  if(step===6){h=`<div class="card thanks"><div class="big">👋</div><h1>No problem</h1><p class="lead" style="margin:0 auto">Nothing was recorded. Thank you for your time.</p><div class="actions" style="justify-content:center"><button type="button" id="again">Back to start</button></div></div>`;
+    $('sv').innerHTML=h;$('again').onclick=()=>{step=0;A={};render()};return}
+  $('sv').innerHTML=`<div class="card" style="margin-bottom:16px">${stepsBar()}</div><form id="form" novalidate>${h}<p class="err" id="skipmsg" style="display:none"></p><div class="actions"><button type="submit" class="primary">${step===4?'Submit':'Continue →'}</button></div></form>`;
+  $('form').addEventListener('submit',next);
+  $('form').addEventListener('change',e=>{started=started||Date.now();const f=$('f-'+e.target.name);if(f)f.classList.remove('invalid')});
+  window.scrollTo(0,0);
+}
+const val=(f,n)=>{const c=f.querySelector(`input[name="${n}"]:checked`);return c?+c.value:null};
+function next(e){
+  e.preventDefault();const f=e.target;
+  if(step===0){const v=val(f,'consent');if(v===null){$('f-consent').classList.add('invalid');return}
+    if(v===1){step=6;render();return}A={};started=Date.now();step=1;warned=false;render();return}
+  if(step===1||step===3){
+    const pre=step===1,items=pre?D.pre:D.post,p=pre?'bq':'aq';
+    const ans=items.map((_,i)=>{const v=val(f,p+i);return v===null?null:L[v]});
+    const miss=ans.filter(x=>x===null).length;
+    if(miss&&!warned){warned=true;const m=$('skipmsg');m.style.display='block';m.textContent=`You left ${miss} question${miss>1?'s':''} unanswered. Press the button again to continue anyway.`;return}
+    warned=false;A[p]=ans;A[pre?'bconf':'aconf']=val(f,pre?'bconf':'aconf');
+    if(pre)D.ctx.forEach(c=>{A[c.k]=c.m?[...f.querySelectorAll(`input[name="${c.k}"]:checked`)].map(x=>+x.value):val(f,c.k)});
+    step++;render();return}
+  if(step===2){A.lesson=val(f,'lesson');step=3;render();return}
+  if(step===4){A.f=D.fb.map(x=>val(f,x.k));D.fbo.forEach(x=>A[x.k]=f.elements[x.k].value.trim().slice(0,500));
+    const r={ts:new Date().toISOString(),dur:Math.round((Date.now()-started)/1000),c1:A.c1,c2:A.c2,c3:A.c3||[],bconf:A.bconf,bq:A.bq,lesson:A.lesson,aconf:A.aconf,aq:A.aq,f:A.f,f8:A.f8||'',f9:A.f9||''};
+    const s=load();s.push(r);save(s);step=5;render()}
+}
+render();
+
+/* ---------------- responses ---------------- */
+const preview=()=>location.hash==='#preview';
+const rows=()=>preview()?D.demo:load();
+const sc=(ans,key)=>ans.map((a,i)=>a==null?null:(a===key[i]?1:0));
+const answered=s=>s.filter(x=>x!==null).length;
+const tot=s=>s.reduce((a,b)=>a+(b||0),0);
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const r0=x=>x==null?'—':Math.round(x);
+function stats(R){
+  return R.map((r,i)=>{const b=sc(r.bq,D.keyPre),a=sc(r.aq,D.keyPost);
+    return{...r,i,b,a,bv:answered(b)>=8,av:answered(a)>=8,bs:tot(b),as:tot(a)}});
+}
+let cur=[];
+function bars(lbl,b,a,n1,n2){return `<div class="row"><div class="lbl">${lbl}</div>
+  <div class="bl"><div class="track"><div class="fill b" style="width:${b??0}%"></div></div><div class="val">${r0(b)}% <small>${n1!=null?'n='+n1:''}</small></div></div>
+  <div class="bl"><div class="track"><div class="fill a" style="width:${a??0}%"></div></div><div class="val">${r0(a)}% <small>${n2!=null?'n='+n2:''}</small></div></div></div>`}
+function dist(title,sub,opts,counts,N){const m=Math.max(...counts);return `<div class="card chart"><h3>${title}</h3><p class="sub">${sub}</p>`+
+  opts.map((o,j)=>`<div class="row"><div class="lbl">${esc(o)}</div><div class="bl"><div class="track"><div class="fill${counts[j]===m&&m?' top':''}" style="width:${N?counts[j]/N*100:0}%"></div></div><div class="val">${counts[j]} <small>(${N?Math.round(counts[j]/N*100):0}%)</small></div></div></div>`).join('')+'</div>'}
+function renderResults(){
+  $('pvnote').hidden=!preview();
+  cur=stats(rows());const N=cur.length;
+  $('count').textContent=N?`${N} responses · last response ${fmt(cur[N-1].ts)}`:'No responses yet. Share the survey link to start collecting.';
+  const vb=cur.filter(r=>r.bv),va=cur.filter(r=>r.av),pair=cur.filter(r=>r.bv&&r.av);
+  const mb=mean(vb.map(r=>r.bs*10)),ma=mean(va.map(r=>r.as*10)),gain=mean(pair.map(r=>(r.as-r.bs)*10));
+  const pb=mean(pair.map(r=>r.bs*10)),pa=mean(pair.map(r=>r.as*10)),g=pair.length&&pb<100?(pa-pb)/(100-pb):null;
+  const useful=cur.filter(r=>r.f&&r.f[6]>=4).length,fN=cur.filter(r=>r.f&&r.f[6]!=null).length;
+  $('tiles').innerHTML=[[N,'Total responses'],[`${r0(mb)}% → ${r0(ma)}%`,'Mean quiz score before → after'],
+    [gain==null?'—':(gain>=0?'+':'')+gain.toFixed(1)+' pp',`Mean gain, same people (n=${pair.length})${g!=null?' · g = '+g.toFixed(2):''}`],
+    [fN?Math.round(useful/fN*100)+'%':'—','found the activity useful']].map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join('');
+  $('objs').innerHTML=D.obj.map(o=>{const lo=(R,k)=>mean(R.map(r=>mean(o.q.map(q=>r[k][q-1]||0))*100));
+    return bars(`<b>${o.c} ${esc(o.s)}</b> · Q${o.q[0]}–Q${o.q[o.q.length-1]}`,lo(vb,'b'),lo(va,'a'),vb.length,va.length)}).join('');
+  $('tbody').innerHTML=cur.map((r,k)=>{const d=r.bv&&r.av?(r.as-r.bs):null;
+    return `<tr data-i="${k}"><td>${k+1}</td><td>${fmt(r.ts)}</td><td>${fmtDur(r.dur)}</td><td>${r.bs}/10${r.bv?'':' <small class="sub">(incomplete)</small>'}</td><td>${r.as}/10</td>
+    <td class="${d>0?'up':d<0?'down':''}">${d==null?'—':(d>0?'+':'')+d}</td><td>${r.bconf??'—'} → ${r.aconf??'—'}</td><td><span class="link">View →</span></td></tr>`}).join('')||'<tr><td colspan="8" class="sub">No responses yet.</td></tr>';
+  $('qcharts').innerHTML=D.pre.map((q,i)=>{const b=cur.map(r=>r.b[i]).filter(x=>x!==null),a=cur.map(r=>r.a[i]).filter(x=>x!==null);
+    return `<div class="card chart"><h3><span>Q${i+1}</span>${esc(q.lo)}</h3><p class="sub">Before: ${esc(q.t)}<br>After: ${esc(D.post[i].t)}</p>${bars('',b.length?mean(b)*100:null,a.length?mean(a)*100:null,b.length,a.length)}</div>`}).join('');
+  $('ctx').innerHTML=D.ctx.map(c=>dist(esc(c.t),c.m?'Tick all that apply':'Choose one',c.o,c.o.map((_,j)=>cur.filter(r=>c.m?(r[c.k]||[]).includes(j):r[c.k]===j).length),N)).join('')+
+    `<div class="card chart"><h3>Confidence spotting phishing (1–5)</h3><p class="sub">Mean of answers</p>${bars('',mean(cur.filter(r=>r.bconf).map(r=>r.bconf))*20,mean(cur.filter(r=>r.aconf).map(r=>r.aconf))*20)}
+    <p class="sub">Before ${(mean(cur.filter(r=>r.bconf).map(r=>r.bconf))??0).toFixed(1)} → after ${(mean(cur.filter(r=>r.aconf).map(r=>r.aconf))??0).toFixed(1)}</p></div>`;
+  $('fbc').innerHTML=D.fb.map((f,j)=>{const v=cur.map(r=>r.f&&r.f[j]).filter(x=>x),c=[1,2,3,4,5].map(s=>v.filter(x=>x===s).length);
+    return dist(esc(f.t),`Mean ${v.length?mean(v).toFixed(1):'—'} / 5 · ${v.length} answers`,['1 Strongly disagree','2 Disagree','3 Neutral','4 Agree','5 Strongly agree'],c,v.length)}).join('');
+  for(const k of ['f8','f9'])$('q'+k.slice(1)).innerHTML=cur.filter(r=>r[k]).map(r=>`<div class="quote"><p>“${esc(r[k])}”</p><span>— Respondent ${r.i+1}</span></div>`).join('')||'<p class="sub">No written answers yet.</p>';
+}
+$('tbody').addEventListener('click',e=>{
+  const tr=e.target.closest('tr[data-i]');if(!tr)return;const r=cur[+tr.dataset.i];
+  $('dname').textContent='Respondent '+(r.i+1);$('ddate').textContent='Submitted '+fmt(r.ts)+' · took '+fmtDur(r.dur)+` · before ${r.bs}/10 · after ${r.as}/10`;
+  const qa=(items,ans,s,t)=>`<h4>${t}</h4>`+items.map((q,i)=>`<div class="dq ${s[i]===null?'':s[i]?'ok':'no'}"><div class="qt">Q${i+1}. ${esc(q.t)}</div>${ans[i]?esc(ans[i]+') '+q.o[L.indexOf(ans[i])][0]):'<span class="sub">No answer</span>'}</div>`).join('');
+  $('dbody').innerHTML=qa(D.pre,r.bq,r.b,'Before the lesson')+qa(D.post,r.aq,r.a,'After the lesson')+
+    `<h4>Feedback</h4>`+D.fb.map((f,j)=>`<div class="dq"><div class="qt">${esc(f.t)}</div>${r.f&&r.f[j]?r.f[j]+' / 5':'—'}</div>`).join('')+
+    D.fbo.map(f=>`<div class="dq"><div class="qt">${esc(f.t)}</div>${r[f.k]?esc(r[f.k]):'<span class="sub">No answer</span>'}</div>`).join('');
+  $('dlg').showModal();
+});
+$('dclose').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* CSV in the format read by 05_Data_Analysis/split_online_form.py — real responses only */
+$('csv').onclick=()=>{
+  if(preview()){alert('Export is off in preview mode: demo responses are not exported.');return}
+  const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
+  const qh=(p,items)=>items.map((q,i)=>`${p} Q${i+1}. ${q.t}`);
+  const head=['Timestamp','Time taken (s)','Consent. I am 18 or older and agree to take part',...D.ctx.map((c,i)=>`Before C${i+1}. ${c.t}`),`Before Confidence. ${D.conf.t}`,...qh('Before',D.pre),
+    'Lesson. I have read the five points',`After Confidence. ${D.conf.t}`,...qh('After',D.post),...D.fb.map(f=>f.t.startsWith(f.k.toUpperCase())?f.t:`${f.k.toUpperCase()}. ${f.t}`),...D.fbo.map(f=>`${f.k.toUpperCase()}. ${f.t}`)];
+  const opt=(items,ans)=>items.map((q,i)=>ans[i]?ans[i]+') '+q.o[L.indexOf(ans[i])][0]:'');
+  const body=load().map(r=>[r.ts,r.dur,'Yes',...D.ctx.map(c=>c.m?(r[c.k]||[]).map(j=>c.o[j]).join('; '):(r[c.k]==null?'':c.o[r[c.k]])),r.bconf??'',...opt(D.pre,r.bq),
+    r.lesson==null?'':['Yes','Partly'][r.lesson],r.aconf??'',...opt(D.post,r.aq),...(r.f||[]).map(x=>x??''),r.f8,r.f9]);
+  const csv=[head,...body].map(r=>r.map(cell).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='cpit425-survey-responses.csv';a.click();
+};
+
+/* admin gate (client-side only, same as the IOC Nexus page) */
+const AUTH=563498769;
+const fnv=s=>{let h=0x811c9dc5;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,0x01000193)>>>0}return h};
+let authed=false;try{authed=sessionStorage.getItem('tbyt_admin')==='1'}catch(e){}
+function showAdmin(){$('login').hidden=authed;$('admin').hidden=!authed;if(authed)renderResults()}
+$('loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('lu'),p=$('lp');
+  if(fnv(u.value.trim()+':'+p.value)===AUTH){authed=true;try{sessionStorage.setItem('tbyt_admin','1')}catch(e){}$('lerr').hidden=true;u.value=p.value='';showAdmin()}
+  else{$('lerr').hidden=false;p.value='';p.focus()}});
+$('logout').onclick=()=>{authed=false;try{sessionStorage.removeItem('tbyt_admin')}catch(e){}showAdmin()};
+function route(){const r=/^#(responses|preview)$/.test(location.hash)?'responses':'survey';
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==r);
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.dataset.r===r));
+  if(r==='responses')showAdmin();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

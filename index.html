@@ -265,15 +265,14 @@ $('tbody').addEventListener('click',e=>{
 $('dclose').onclick=()=>$('dlg').close();
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 
-/* CSV in the format read by 05_Data_Analysis/split_online_form.py — real responses only */
+/* CSV in the format read by 05_Data_Analysis/split_online_form.py — exports the responses shown on the dashboard */
 $('csv').onclick=()=>{
-  if(isDemo()){alert('No responses to export yet.');return}
   const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'};
   const qh=(p,items)=>items.map((q,i)=>`${p} Q${i+1}. ${q.t}`);
   const head=['Timestamp','Time taken (s)','Consent. I am 18 or older and agree to take part',...D.ctx.map((c,i)=>`Before C${i+1}. ${c.t}`),`Before Confidence. ${D.conf.t}`,...qh('Before',D.pre),
     'Lesson. I have read the five points',`After Confidence. ${D.conf.t}`,...qh('After',D.post),...D.fb.map(f=>f.t.startsWith(f.k.toUpperCase())?f.t:`${f.k.toUpperCase()}. ${f.t}`),...D.fbo.map(f=>`${f.k.toUpperCase()}. ${f.t}`)];
   const opt=(items,ans)=>items.map((q,i)=>ans[i]?ans[i]+') '+q.o[L.indexOf(ans[i])][0]:'');
-  const body=load().map(r=>[r.ts,r.dur,'Yes',...D.ctx.map(c=>c.m?(r[c.k]||[]).map(j=>c.o[j]).join('; '):(r[c.k]==null?'':c.o[r[c.k]])),r.bconf??'',...opt(D.pre,r.bq),
+  const body=rows().map(r=>[r.ts,r.dur,'Yes',...D.ctx.map(c=>c.m?(r[c.k]||[]).map(j=>c.o[j]).join('; '):(r[c.k]==null?'':c.o[r[c.k]])),r.bconf??'',...opt(D.pre,r.bq),
     r.lesson==null?'':['Yes','Partly'][r.lesson],r.aconf??'',...opt(D.post,r.aq),...(r.f||[]).map(x=>x??''),r.f8,r.f9]);
   const csv=[head,...body].map(r=>r.map(cell).join(',')).join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='cpit425-survey-responses.csv';a.click();
